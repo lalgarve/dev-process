@@ -1,0 +1,14 @@
+dev-process
+Copyright 2026 Leila Algarve
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party content
+-------------------
+
+Content adapted from other projects is listed below, in the same commit that
+adds it: the source, its copyright notice and its license, with the license
+text kept in licenses/. Each adapted file says at its top which source it comes
+from and that it was modified.
+
+(none yet)

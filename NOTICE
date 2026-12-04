@@ -14,3 +14,6 @@ from and that it was modified.
 - addyosmani/agent-skills (https://github.com/addyosmani/agent-skills)
   Copyright (c) 2025 Addy Osmani. MIT License: licenses/addyosmani-agent-skills.txt
   Adapted in skills/commit, skills/new-spec and skills/red-phase.
+- AutomationPanda/gherkin-guidelines-for-ai (https://github.com/AutomationPanda/gherkin-guidelines-for-ai)
+  Copyright (c) 2026 Pandy Knight. MIT License: licenses/automationpanda-gherkin-guidelines-for-ai.txt
+  Adapted in skills/gherkin.

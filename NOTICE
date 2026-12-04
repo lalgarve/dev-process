@@ -11,4 +11,6 @@ adds it: the source, its copyright notice and its license, with the license
 text kept in licenses/. Each adapted file says at its top which source it comes
 from and that it was modified.
 
-(none yet)
+- addyosmani/agent-skills (https://github.com/addyosmani/agent-skills)
+  Copyright (c) 2025 Addy Osmani. MIT License: licenses/addyosmani-agent-skills.txt
+  Adapted in skills/commit, skills/new-spec and skills/red-phase.

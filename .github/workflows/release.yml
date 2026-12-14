@@ -1,0 +1,48 @@
+name: Release checkstyle-checks
+
+# Publishes checkstyle-checks to Maven Central when a tag "checkstyle-checks-v<version>" is
+# pushed. The tag must point to a commit whose pom.xml has exactly that version (no -SNAPSHOT).
+# The upload stops at "validated": the deployment is published by hand in the Central Portal.
+
+on:
+  push:
+    tags:
+      - "checkstyle-checks-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: checkstyle-checks
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_TOKEN
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Check that the tag matches the pom version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)"
+          if [ "checkstyle-checks-v${version}" != "$TAG" ]; then
+            echo "Tag $TAG does not match pom version $version." >&2
+            exit 1
+          fi
+      - name: Build, sign and upload
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: mvn -B -Prelease deploy

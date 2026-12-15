@@ -1,0 +1,13 @@
+{
+  "name": "dev-process",
+  "version": "0.1.0",
+  "description": "Spec-driven development process: project-agnostic constitution and process skills (pt-BR + en).",
+  "author": {
+    "name": "Leila Algarve",
+    "url": "https://github.com/lalgarve"
+  },
+  "homepage": "https://github.com/lalgarve/dev-process",
+  "repository": "https://github.com/lalgarve/dev-process",
+  "license": "Apache-2.0",
+  "skills": "./skills"
+}

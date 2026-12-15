@@ -1,0 +1,19 @@
+dev-process
+Copyright 2026 Leila Algarve
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party content
+-------------------
+
+Content adapted from other projects is listed below, in the same commit that
+adds it: the source, its copyright notice and its license, with the license
+text kept in licenses/. Each adapted file says at its top which source it comes
+from and that it was modified.
+
+- addyosmani/agent-skills (https://github.com/addyosmani/agent-skills)
+  Copyright (c) 2025 Addy Osmani. MIT License: licenses/addyosmani-agent-skills.txt
+  Adapted in skills/commit, skills/new-spec and skills/red-phase.
+- AutomationPanda/gherkin-guidelines-for-ai (https://github.com/AutomationPanda/gherkin-guidelines-for-ai)
+  Copyright (c) 2026 Pandy Knight. MIT License: licenses/automationpanda-gherkin-guidelines-for-ai.txt
+  Adapted in skills/gherkin.

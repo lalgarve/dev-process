@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-process",
+  "description": "Spec-driven development process for Claude Code.",
+  "owner": {
+    "name": "Leila Algarve",
+    "url": "https://github.com/lalgarve"
+  },
+  "plugins": [
+    {
+      "name": "dev-process",
+      "version": "0.1.0",
+      "source": "./",
+      "description": "Spec-driven development process: project-agnostic constitution and process skills (pt-BR + en).",
+      "homepage": "https://github.com/lalgarve/dev-process",
+      "license": "Apache-2.0",
+      "keywords": ["spec-driven-development", "process", "skills"]
+    }
+  ]
+}

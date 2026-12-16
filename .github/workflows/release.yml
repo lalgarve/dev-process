@@ -1,7 +1,8 @@
 name: Release checkstyle-checks
 
 # Publishes checkstyle-checks to Maven Central when a tag "checkstyle-checks-v<version>" is
-# pushed. The tag must point to a commit whose pom.xml has exactly that version (no -SNAPSHOT).
+# pushed. The version comes from the tag: the pom.xml in the repository stays at -SNAPSHOT and is
+# set to the tag's version only inside this job, never committed. A release is just the tag.
 # The upload stops at "validated": the deployment is published by hand in the Central Portal.
 
 on:
@@ -31,15 +32,17 @@ jobs:
           server-password: CENTRAL_TOKEN
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
-      - name: Check that the tag matches the pom version
+      - name: Set the version from the tag
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          version="$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)"
-          if [ "checkstyle-checks-v${version}" != "$TAG" ]; then
-            echo "Tag $TAG does not match pom version $version." >&2
+          version="${TAG#checkstyle-checks-v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag $TAG is not checkstyle-checks-v<major>.<minor>.<patch>." >&2
             exit 1
           fi
+          mvn -B -q org.codehaus.mojo:versions-maven-plugin:2.26.0:set \
+            -DnewVersion="$version" -DgenerateBackupPoms=false
       - name: Build, sign and upload
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}

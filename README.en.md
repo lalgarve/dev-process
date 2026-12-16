@@ -22,6 +22,14 @@ Work in progress: the skeleton exists and the content arrives gradually (spec 05
 /plugin install dev-process --marketplace lalgarve/dev-process
 ```
 
+## Releasing the check
+
+A release is just the tag `checkstyle-checks-v<version>` (e.g. `checkstyle-checks-v0.1.0`) on
+`main`. The `release.yml` workflow takes the version from the tag, sets it in the `pom.xml` only
+during the run (in the repository it always stays at `-SNAPSHOT`), signs and uploads to Central.
+The upload stops at "validated": publishing is confirmed by hand at
+<https://central.sonatype.com/publishing/deployments>.
+
 ## Conventions
 
 - **Two languages.** Each skill has its Portuguese `SKILL.md` (the file Claude Code loads), with a

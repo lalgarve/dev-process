@@ -22,6 +22,14 @@ Ainda em construção: o esqueleto existe, o conteúdo chega aos poucos (spec 05
 /plugin install dev-process --marketplace lalgarve/dev-process
 ```
 
+## Publicação do check
+
+Publicar é só criar a tag `checkstyle-checks-v<versão>` (ex.: `checkstyle-checks-v0.1.0`) no
+`main`. O workflow `release.yml` tira a versão da tag, ajusta o `pom.xml` só durante a execução
+(no repositório ele fica sempre em `-SNAPSHOT`), assina e envia ao Central. O envio para em
+"validated": a publicação é confirmada à mão em
+<https://central.sonatype.com/publishing/deployments>.
+
 ## Convenções
 
 - **Duas línguas.** Cada skill tem o `SKILL.md` em português (o que o Claude Code carrega), com

@@ -235,6 +235,17 @@ contrato mostrem, e o acoplamento só aparece quando um dos lados muda. Retry de
 idempotente transforma falha de rede em efeito em dobro. Como é verificado no projeto:
 `processo/servicos.md`.
 
+## Dados sensíveis fora das saídas
+
+Credencial (senha, token, id de sessão, chave) nunca aparece em log, mensagem de erro, auditoria
+ou outra saída, nem dentro de uma URL. Dado pessoal sai omitido ou em parte; mostrar inteiro exige
+o motivo escrito. A ocultação acontece onde o código ainda sabe o que o dado é (campo, parâmetro,
+tipo), nunca por busca no texto pronto. Na dúvida, omitir. Cada campo ocultado tem teste.
+
+**Por quê**: saída é copiada, guardada e lida por mais gente do que o dado original, e o vazamento
+não se desfaz. No texto pronto só dá para adivinhar o que é sensível, e cada formato novo pede
+mais uma exceção. Como: skill `sensitive-data`.
+
 ## Categorias de teste
 
 Todo teste pertence a uma categoria, que diz o que ele pode usar de infraestrutura:
